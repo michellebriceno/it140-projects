@@ -9,25 +9,40 @@
 
 START get_item
 
-    # TODO 1: Identify the information the get-item process needs.
-    # Consider the current room, item in that room, and player's inventory.
+    # TODO 1: Check if there is an item in the current room
+    IF current_room contains an item AND item is not in inventory THEN
+        OUTPUT "You see a " + item
+    ENDIF
 
-    # TODO 2: Prompt for and receive the player's get-item command.
+    # TODO 2: Get player input
+    OUTPUT "Enter your move:"
+    INPUT player_command
 
-    # TODO 3: Validate whether the requested item is available in the current
-    # room. Show the decision clearly.
+    # TODO 3: IF player_command starts with "go " THEN
+        EXTRACT direction FROM player_command
 
-    # TODO 4: Describe what happens when the item request is valid.
-    # Include the inventory update and player output.
+    # TODO 4: IF direction is a valid exit from current_room THEN
+            SET current_room TO the connecting room in that direction
+        ELSE
+            OUTPUT "You can't go that way!"
+        ENDIF
 
-    # TODO 5: Describe what happens when the item request is invalid.
-    # Include the output the player should receive.
+    # TODO 5: Handle Unrecognized Commands
+        ELSE OUTPUT "Invalid command! Use 'go [direction]' or 'get [item name]'."
 
-    # TODO 6: Show how the process returns to or continues the larger gameplay
-    # loop after the command is handled.
+    # TODO 6: IF current_room EQUALS "MEDITATION ROOM" THEN
+            IF LENGTH OF inventory EQUALS 6 THEN
+                OUTPUT "Congratulations! You collected all items and gotten your catnip!"
+            ELSE
+                OUTPUT "MEOW! HISS! SCRAM! GAME OVER!... you were scared off by the dog!."
+            ENDIF
+            SET game_over = TRUE
+        ENDIF
+
+    ENDWHILE
+END
 
 END get_item
 
 
 # References
-
