@@ -26,17 +26,20 @@ your Project One movement design into a small implementation plan.
 ### Prompt
 
 In your own words, what does the simplified milestone need to accomplish?
+Need to be able to navigate within the rooms and exit when wanting to exit.
 
 **Your notes:**
 
 TODO: Summarize the milestone purpose without describing the full Project Two
 game.
+Kitty the cat needs to collect items by navigating through
+the home without getting cought.
 
 ### Reduced-Scope Checkpoint
 
-* [ ] I understand that the milestone uses the provided three-room dictionary.
-* [ ] I understand that the milestone includes movement and `exit`.
-* [ ] I understand that items, inventory, villain, and final win/loss behavior
+[*] I understand that the milestone uses the provided three-room dictionary.
+[*] I understand that the milestone includes movement and `exit`.
+[*] I understand that items, inventory, villain, and final win/loss behavior
   are deferred to Project Two.
 
 ## 2. Understand the Provided Dictionary
@@ -47,16 +50,31 @@ Trace the room connections before coding.
 
 | Current room | Valid direction | Destination |
 | --- | --- | --- |
-| Great Hall | TODO | TODO |
-| Bedroom | TODO | TODO |
-| Bedroom | TODO | TODO |
-| Cellar | TODO | TODO |
+| Backyard | east | bedroom number 2 |
+| Backyard | south | bedroom |
+| Backyard | west | kitchen |
+| Backyard | south | livingroom |
+| Backyard | TODO | TODO |
+| office | south | bedroom number 2 |
+| bedroom | north | Backyard |
+| bedroom | west | livingroom |
+| bedroom number 2 | north | office |
+| bedroom number 2 | west | Backyard |
+| bedroom number 2 | south | bedroom |
+| livingroom | north | Backyard |
+| livingroom | east | bedroom |
+| livingroom | west | meditation room |
+| bathroom | south | kitchen |
+| kitchen | south | meditation room |
+| kitchen | east | Backyard |
+
 
 What should happen if a requested direction is not listed for the current room?
 
 **Your notes:**
 
 TODO: Describe the required validation behavior in your own words.
+      Each room should be able to go back and fourth.
 
 ## 3. Input, Process, Output
 
@@ -64,10 +82,15 @@ TODO: Describe the required validation behavior in your own words.
 
 TODO: What command does the player provide, and what values/categories must the
 program recognize?
+The player enters a text command during each turn.
+Move commands: go north, go south, go east, or go west.
+Exit command: exit to leave the game.
+Invalid input: Anything else, or a direction not available in the current room.
 
 ### Process
 
 TODO: What decisions and state updates occur after the command is entered?
+
 
 ### Output
 
@@ -79,10 +102,10 @@ TODO: What information must the player see during normal and invalid input?
 
 Describe one iteration of the loop.
 
-1. TODO
-2. TODO
-3. TODO
-4. TODO
+1. Show the player which room they are
+2. Ask the player to enter a command
+3. Check if the command is "exit" (set current_room = "exit")
+4. Repeat the loop while current_room != "exit"
 
 What condition causes the loop to stop?
 
